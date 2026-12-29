@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Puertas mágicas — complementos de teletransporte para Minecraft Bedrock</title>
+<meta name="description" content="Add-on de Minecraft Bedrock: un bolso crafteable con cuatro puertas vinculadas y un marco luminoso con dial que teletransporta entre el mundo normal, el Nether y el End. Manual de uso completo.">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="index.html">MINECRAFT<span> MODS</span></a>
+    <ul>
+      <li><a href="index.html">Inicio</a></li>
+      <li><a href="aldeanos.html">Aldeanos</a></li>
+      <li><a href="mecha.html">Mecha</a></li>
+      <li><a href="puertas-magicas.html" class="active">Puertas mágicas</a></li>
+      <li><a href="mapa-bedrock.html">Mapa</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="mod-hero">
+  <div class="wrap">
+    <div class="badges">
+      <span class="badge ok">v1.0.4</span>
+      <span class="badge ok">Bedrock 1.26+</span>
+      <span class="badge">Behavior + resource pack</span>
+      <span class="badge">~27 KB</span>
+    </div>
+    <h1>Puertas mágicas</h1>
+    <p class="tagline">Un bolso crafteable con cuatro puertas vinculadas y un marco luminoso con dial de cuatro destinos. Cruzas la puerta de hierro y apareces delante de la puerta que elijas, en cualquier dimensión.</p>
+    <div class="actions">
+      <a class="btn btn-primary" href="descargas/puertas-magicas.mcaddon">Descargar puertas-magicas.mcaddon</a>
+      <span class="download-size">puertas-magicas.mcaddon · ~27 KB</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="block">
+    <h2>Manual de instalación</h2>
+    <p class="sub">Complemento independiente para Bedrock 1.26. Se puede usar junto a Mecha y aldeanos.</p>
+    <ol class="steps">
+      <li>Descarga <strong>puertas-magicas.mcaddon</strong> y ábrelo con doble clic.</li>
+      <li>Activa los packs de comportamiento y recursos en el mundo.</li>
+      <li>El pack instala su propia puerta de hierro y su propio marco en bloques del mundo.</li>
+    </ol>
+  </section>
+
+  <section class="block">
+    <h2>Cómo se craftea el bolso</h2>
+    <p class="sub">Fabricación en la mesa de trabajo con esta disposición exacta. También está disponible en creativo.</p>
+    <table class="recipe">
+      <tr><td>Izquierda</td><td>Centro</td><td>Derecha</td></tr>
+      <tr><td>Bloque de redstone</td><td>Tablones de roble pálido</td><td>Bloque de redstone</td></tr>
+      <tr><td>Tablones de roble oscuro</td><td>Puerta de hierro</td><td>Tablones carmesíes</td></tr>
+      <tr><td>Bloque de redstone</td><td>Palanca</td><td>Bloque de redstone</td></tr>
+    </table>
+    <p>Desde la v1.0.4 la receta declara su desbloqueo con la puerta de hierro; sin ese dato el servidor rechazaba la receta completa.</p>
+  </section>
+
+  <section class="block">
+    <h2>Cómo se arma el conjunto</h2>
+    <ol class="steps">
+      <li>Usa el bolso sobre un bloque. Se necesitan <strong>cuatro espacios libres</strong> adicionales en el inventario. El bolso se convierte en cuatro objetos de puerta y un marco.</li>
+      <li>Coloca primero la <strong>puerta de hierro</strong> sobre un piso sólido, dejando libres los espacios delante y detrás del umbral.</li>
+      <li>Con el objeto del marco, toca una cara lateral de la puerta o colócalo en el bloque inmediatamente a su izquierda o derecha.</li>
+      <li><strong>El jugador que coloca el marco se convierte en dueño</strong> de ese conjunto. Antes de instalarlo, quien colocó el hierro puede recuperarlo si se equivocó de lugar.</li>
+      <li>El dueño coloca las otras tres puertas sobre pisos sólidos. Cada puerta necesita dos bloques libres. Las piezas conservan su vínculo al guardarlas o recuperarlas.</li>
+    </ol>
+  </section>
+
+  <section class="block">
+    <h2>Cómo se usa</h2>
+    <ul class="rules">
+      <li>Con la mano vacía, <strong>toca una puerta para abrirla o cerrarla</strong>. Solo el dueño puede hacerlo. Las puertas cerradas bloquean el paso físico.</li>
+      <li>Para recuperar una pieza, el dueño debe intentar romperla y tener un espacio libre en el inventario. Para retirar el hierro, retira antes el marco.</li>
+      <li>Toca el <strong>marco con la mano vacía</strong> para girar el dial. Los destinos son: <strong>hierro, abeto, acacia y madera distorsionada</strong>. Si el dial señala hierro, la puerta permite el paso normal.</li>
+      <li>Con otro destino seleccionado, cualquier jugador que cruce la puerta de hierro <strong>abierta</strong>, en cualquiera de los dos sentidos, aparece delante de la puerta seleccionada. La llegada queda fuera del umbral y no exige abrir la puerta de destino.</li>
+      <li>Entrar por una puerta vinculada de madera <strong>devuelve al jugador al lado interior del hierro</strong>. Las puertas normales del juego quedan fuera del vínculo.</li>
+    </ul>
+    <div class="note info">El marco y las puertas vinculadas se colocan en el mundo. Este complemento <strong>no traslada el marco con el casco móvil del Mecha</strong>: si mueves el Mecha, el conjunto se queda atrás.</div>
+  </section>
+
+  <section class="block">
+    <h2>Distancia y dimensiones</h2>
+    <ul class="rules">
+      <li>Cada puerta guarda su dimensión y coordenadas: el viaje funciona entre el <strong>mundo normal, el Nether y el End</strong>.</li>
+      <li>Si el destino está descargado, el script intenta crear un <strong>área temporal de carga</strong> y la retira al terminar. El comando requiere trucos habilitados y un espacio libre entre las áreas activas.</li>
+      <li>Si no se puede cargar el destino, otro jugador puede acercarse a él para cargarlo.</li>
+      <li>El viaje espera <strong>hasta diez segundos</strong>. Cerrar o retirar el origen, mover una pieza del conjunto o cambiar el dial cancela el viaje pendiente. Alejarse o desconectarse también lo cancela.</li>
+      <li>Si la llegada está obstruida, falta el destino o se agota el plazo, el jugador permanece junto a la puerta de origen. El paso remoto requiere que el marco y la puerta de hierro sigan colocados.</li>
+    </ul>
+  </section>
+
+  <section class="block">
+    <h2>Límites</h2>
+    <ul class="rules">
+      <li>Las 32 pruebas automáticas usan un motor simulado. Falta comprobar en Bedrock la física de las puertas, la orientación visual y las interacciones con otros packs.</li>
+      <li>La minería y las explosiones respetan las piezas registradas y su apoyo.</li>
+      <li>La restauración periódica del estado de las puertas vanilla no garantiza protección completa frente a redstone, pistones o comandos.</li>
+      <li>La comprobación del piso aproxima el apoyo con bloques que bloquean líquidos y excluye algunos bloques dañinos.</li>
+      <li>La reversión de operaciones cubre excepciones del script, pero no ofrece una transacción frente a un cierre abrupto del juego.</li>
+    </ul>
+  </section>
+
+  <section class="block">
+    <h2>Especificaciones</h2>
+    <table class="specs">
+      <tr><th>Versión</th><td>1.0.4</td></tr>
+      <tr><th>Edición</th><td>Minecraft Bedrock 1.26+</td></tr>
+      <tr><th>Tipo</th><td>Behavior pack + resource pack con script (independiente)</td></tr>
+      <tr><th>Archivo</th><td><code>puertas-magicas.mcaddon</code> (~27 KB)</td></tr>
+      <tr><th>Piezas</th><td>Bolso + 4 puertas vinculadas + marco luminoso con dial</td></tr>
+      <tr><th>Destinos del dial</th><td>Hierro (paso normal), abeto, acacia, madera distorsionada</td></tr>
+      <tr><th>Dimensiones</th><td>Mundo normal, Nether y End</td></tr>
+      <tr><th>Pruebas</th><td>32 pruebas con motor simulado + análisis de tipos</td></tr>
+      <tr><th>Código</th><td>mods/puertas-magicas</td></tr>
+    </table>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span><a href="index.html">← Todos los mods</a></span>
+    <span>Minecraft Mods · <a href="https://github.com/asosab/minecraft">GitHub</a></span>
+  </div>
+</footer>
+
+</body>
+</html>

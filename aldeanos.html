@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aldeanos — una aldea que trabaja y se defiende sola</title>
+<meta name="description" content="Add-on de Minecraft Bedrock: los aldeanos crían ganado, montan guardia, defienden la aldea, reparten provisiones, reparan caminos y construyen cercados. Manual de uso completo.">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="index.html">MINECRAFT<span> MODS</span></a>
+    <ul>
+      <li><a href="index.html">Inicio</a></li>
+      <li><a href="aldeanos.html" class="active">Aldeanos</a></li>
+      <li><a href="mecha.html">Mecha</a></li>
+      <li><a href="puertas-magicas.html">Puertas mágicas</a></li>
+      <li><a href="mapa-bedrock.html">Mapa</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="mod-hero">
+  <div class="wrap">
+    <div class="badges">
+      <span class="badge ok">v1.1.44</span>
+      <span class="badge ok">Bedrock 1.26+</span>
+      <span class="badge">Behavior pack con script</span>
+      <span class="badge">~166 KB</span>
+    </div>
+    <h1>Aldeanos</h1>
+    <p class="tagline">Una aldea que trabaja y se defiende sola. Los aldeanos dejan de ser decoración: según su profesión cuidan el rancho, montan guardia o pelean con lo que la aldea produce.</p>
+    <div class="actions">
+      <a class="btn btn-primary" href="descargas/aldeanos.mcaddon">Descargar aldeanos.mcaddon</a>
+      <span class="download-size">aldeanos.mcaddon · ~166 KB</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="block">
+    <h2>Manual de instalación</h2>
+    <p class="sub">El archivo .mcaddon se importa solo en Bedrock. Son tres pasos.</p>
+    <ol class="steps">
+      <li>Descarga <strong>aldeanos.mcaddon</strong> y ábrelo con doble clic. Minecraft lo importa automáticamente.</li>
+      <li>Edita tu mundo → sección <strong>Complementos</strong> → Paquetes de comportamiento → <strong>aldeanos</strong> → Activar. El juego avisa de que desactiva los logros en ese mundo; es normal en cualquier behavior pack.</li>
+      <li>Entra al mundo. Tiene que salir <code class="inline">[aldeanos] Pack activo</code> en el chat. Sin ese mensaje, el pack no está corriendo.</li>
+    </ol>
+  </section>
+
+  <section class="block">
+    <h2>Qué necesita para funcionar</h2>
+    <div class="features">
+      <div class="feature">
+        <h3>Aldeanos con profesión</h3>
+        <p>Granjero, pescadores, herreros, flecheros, clérigos, armeros y nitwits, en una aldea o donde los pongas.</p>
+      </div>
+      <div class="feature">
+        <h3>Cofres o barriles</h3>
+        <p>A menos de ~30 bloques de los aldeanos, para guardar excedentes, prestar tijeras y mejorar equipo. El veterinario no los necesita: su kit se repone solo.</p>
+      </div>
+      <div class="feature">
+        <h3>Animales de rancho</h3>
+        <p>Vacas, ovejas, cerdos, gallinas o caballos cerca, para que el veterinario tenga trabajo.</p>
+      </div>
+      <div class="feature">
+        <h3>Un jugador cerca</h3>
+        <p>El pack solo actúa en chunks cargados. Todo lo que ves pasa cerca de alguien.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <h2>Qué esperar ver</h2>
+    <ul class="rules">
+      <li>El veterinario <strong>cruza la aldea a paso rápido</strong> entre cofres y animales. El movimiento es por pasos cortos, no pathfinding: se ve mecánico.</li>
+      <li>Crías nuevas entre el ganado, corazones sobre los animales alimentados, ovejas peladas, caballos con silla.</li>
+      <li>Los ítems tirados en el suelo desaparecen: cualquier aldeano los recoge y los lleva al cofre más cercano. Los inventarios quedan limpios.</li>
+      <li>Antorchas apareciendo en las zonas oscuras: cada aldeano nace con una y la planta siempre a más de 10 bloques de otra. La aldea se ilumina sola hacia afuera.</li>
+      <li>Aldeanos armados con espada y arco. Ojo: <strong>el equipo existe aunque no se vea</strong> — el renderer de aldeano de Bedrock no dibuja armas ni armadura.</li>
+      <li>Con un hostil a la vista disparan flechas y avisan en el chat; si el mob se acerca mucho, lo atacan con la espada o huyen.</li>
+      <li>El nitwit de camisa verde toca el <strong>cuerno</strong> al ver un hostil: los demás aldeanos suben a un punto alto o corren a socorrerlo.</li>
+    </ul>
+    <div class="note info">Nada de magia real: las pociones del clérigo son contadores simulados, la cría spawnea crías (el modo amor no existe en la API de Bedrock) y la doma queda a nombre del jugador conectado.</div>
+  </section>
+
+  <section class="block">
+    <h2>Roles</h2>
+    <div class="features">
+      <div class="feature">
+        <h3>Veterinario</h3>
+        <p>Cualquier granjero o pescador adulto, elegido por pueblo. Trabaja en un radio de ~30 bloques con su propio kit de insumos, que se repone una vez por día de juego.</p>
+      </div>
+      <div class="feature">
+        <h3>Centinela</h3>
+        <p>El nitwit de camisa verde. Lleva cuerno siempre, lo toca al ver un hostil y combate cuerpo a cuerpo real (pathfinding) contra zombies, esqueletos, creepers y demás. Come para curarse y huye si baja del 50% de vida.</p>
+      </div>
+      <div class="feature">
+        <h3>Milicia</h3>
+        <p>El resto de aldeanos normales. Disparan arco a 6–30 bloques, atacan con espada a ≤5, huyen sin arma o heridos, y gastan pociones para curarse.</p>
+      </div>
+      <div class="feature">
+        <h3>Obreros del pueblo</h3>
+        <p>Reparan caminos rotos, los prolongan hasta las puertas, amplían calles y construyen cercados para vacas, pollos y caballos junto al trigo o los composteros.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <h2>Veterinario: tabla de trabajo</h2>
+    <p class="sub">Su kit trae encima 6 trigos, 6 semillas, 6 zanahorias doradas, 6 manzanas, 6 zanahorias y 1 silla de montar. Cada día nuevo, el insumo que llegó a 0 se repone entero — nunca más de 6, nunca recargas parciales.</p>
+    <table class="recipe">
+      <tr><td>≥2 adultos de vaca, mooshroom u oveja</td><td>los reproduce con trigo</td></tr>
+      <tr><td>≥2 adultos de cerdo</td><td>los reproduce con zanahorias</td></tr>
+      <tr><td>≥2 adultos de pollo</td><td>los reproduce con semillas</td></tr>
+      <tr><td>≥2 adultos de caballo</td><td>los reproduce con zanahorias doradas</td></tr>
+      <tr><td>Caballos heridos</td><td>los cura con trigo del kit</td></tr>
+      <tr><td>Caballo salvaje + jugador conectado</td><td>lo doma y entrega la silla al confirmar</td></tr>
+      <tr><td>3+ adultos de la misma especie</td><td>sacrifica un ejemplar, conservando al menos dos adultos</td></tr>
+      <tr><td>Cualquier ítem en el suelo</td><td>lo recoge y lo deposita en el cofre más cercano</td></tr>
+    </table>
+    <p>Horario: madruga y se acuesta temprano (trabaja de ~tick 400 a 10800 del día). No atiende el cuerno ni coloca antorchas.</p>
+  </section>
+
+  <section class="block">
+    <h2>Caminos, cercados y provisiones</h2>
+    <ul class="rules">
+      <li>Cuando reconoce las camas del pueblo, el pack estudia las calles y las entradas exteriores. Repara huecos, ensancha la calle a dos bloques y busca extensiones para puertas nuevas.</li>
+      <li>Dos vacas, dos pollos o dos caballos de la misma aldea activan el estudio de su propio recinto: reutiliza cercas con portón o construye una junto al trigo o un compostero, a máximo 16 pasos.</li>
+      <li>Caminos y cercados comparten <strong>cinco piezas por aldea y día</strong>. Ante una amenaza, los aldeanos interrumpen las obras.</li>
+      <li>Cada día de juego, cada pueblo con camas revisa los oficios de defensa (armero, flechero, herrero de armaduras). Si falta alguno, hay un 50% de instalar una mesa ese día. El pueblo aporta el bloque.</li>
+      <li>Las provisiones se reparten solas: el flechero recibe arco y 64 flechas, el armero una espada de hierro, el herrero piezas de armadura que les falten, y el clérigo pociones curativas y de invisibilidad.</li>
+      <li>Si una cama del pueblo desaparece, el día siguiente un aldeano vuelve al sitio y coloca una cama nueva — simulación pura, sin gastar inventario. Si alguien construyó ahí, la reposición se cancela.</li>
+    </ul>
+  </section>
+
+  <section class="block">
+    <h2>Comandos útiles</h2>
+    <p class="sub">Requieren trucos habilitados.</p>
+    <pre class="code">/scriptevent aldeanos:obras   <span class="cm"># piezas del día, animales detectados y accesos pendientes</span></pre>
+  </section>
+
+  <section class="block">
+    <h2>Límites honestos de Bedrock</h2>
+    <ul class="rules">
+      <li>La cría se simula (spawnea la cría con corazones; la API no expone el modo amor) y la doma queda a nombre del jugador conectado.</li>
+      <li>El renderer de aldeano no dibuja armas ni armadura: la equipación funciona pero no se ve. Las pociones son contadores simulados y las "flechas curativas" llegan como flechas normales.</li>
+      <li>El pánico vanilla no se puede apagar: la regla "solo temen con vida &lt;75%" se aproxima peleando por encima y huyendo por debajo.</li>
+      <li>Solo trabaja con chunks cargados (cerca de jugadores).</li>
+    </ul>
+  </section>
+
+  <section class="block">
+    <h2>También existe en Java</h2>
+    <p>Hay un port parcial como mod <strong>NeoForge 1.21.1</strong> en <code class="inline">mods/aldeanos-java</code>. Cubre solo el trabajo de rancho del veterinario; la defensa de aldea no está portada. En Java la cría es real (modo amor vanilla), la doma no necesita jugador y el aldeano camina de verdad con pathfinding. Requiere Minecraft Java 1.21.1 con NeoForge 21.1.x.</p>
+    <div class="actions" style="margin-top:16px;">
+      <a class="btn btn-ghost" href="https://github.com/asosab/minecraft">Ver el repositorio público</a>
+    </div>
+  </section>
+
+  <section class="block">
+    <h2>Especificaciones</h2>
+    <table class="specs">
+      <tr><th>Versión</th><td>1.1.44</td></tr>
+      <tr><th>Edición</th><td>Minecraft Bedrock 1.26+ (Windows, consolas, móvil)</td></tr>
+      <tr><th>Tipo</th><td>Behavior pack único con script @minecraft/server</td></tr>
+      <tr><th>Archivo</th><td><code>aldeanos.mcaddon</code> (~166 KB)</td></tr>
+      <tr><th>Requisitos</th><td>Aldeanos con profesión, cofres/barriles a ~30 bloques, animales de rancho cerca, un jugador cerca</td></tr>
+      <tr><th>Código</th><td>mods/aldeanos-bedrock · diseño en docs/proyectos/aldeanos.md</td></tr>
+    </table>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span><a href="index.html">← Todos los mods</a></span>
+    <span>Minecraft Mods · <a href="https://github.com/asosab/minecraft">GitHub</a></span>
+  </div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mapa 3D del mundo — Minecraft Bedrock en vivo</title>
+<meta name="description" content="Mapa 3D del mundo de Minecraft Bedrock que se dibuja con lo que descubres al jugar, leído desde el celular o una web. Proxy de protocolo, servidor de mapa con MongoDB y terminal web.">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="index.html">MINECRAFT<span> MODS</span></a>
+    <ul>
+      <li><a href="index.html">Inicio</a></li>
+      <li><a href="aldeanos.html">Aldeanos</a></li>
+      <li><a href="mecha.html">Mecha</a></li>
+      <li><a href="puertas-magicas.html">Puertas mágicas</a></li>
+      <li><a href="mapa-bedrock.html" class="active">Mapa</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="mod-hero">
+  <div class="wrap">
+    <div class="badges">
+      <span class="badge warn">En desarrollo</span>
+      <span class="badge">F1–F3 hechas</span>
+      <span class="badge">Bedrock + Node.js</span>
+    </div>
+    <h1>Mapa 3D del mundo</h1>
+    <p class="tagline">Un mapa del mundo de Bedrock que se dibuja solo con lo que descubres al jugar, sin rayos X. Se lee desde el celular o una web mientras juegas en el PC.</p>
+    <div class="actions">
+      <a class="btn btn-ghost" href="https://github.com/asosab/minecraft">Repositorio público</a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="block">
+    <h2>La idea</h2>
+    <p>Un mapa 3D del mundo que se dibuja con lo que descubres al jugar, leído desde el celular o cualquier otra terminal. <strong>Sin rayos X</strong>: solo se registra lo que el juego podría mostrar — bloques con al menos una cara expuesta al aire u otro no-opaco. Una cueva aparece en el mapa cuando abres una entrada, no antes.</p>
+  </section>
+
+  <section class="block">
+    <h2>Piezas del sistema</h2>
+    <div class="features">
+      <div class="feature">
+        <h3>proxy/</h3>
+        <p>MITM de protocolo en el PC de cada jugador (Node + bedrock-protocol). Ve pasar los chunks entre tu cliente y el servidor, filtra lo visible y lo sube al servidor de mapa.</p>
+      </div>
+      <div class="feature">
+        <h3>server/</h3>
+        <p>Map-server con WebSocket + MongoDB. Guarda los descubrimientos por sección, fusiona lo que aportan varios jugadores del mismo mundo y retransmite a las terminales.</p>
+      </div>
+      <div class="feature">
+        <h3>web/</h3>
+        <p>Terminal web a pantalla completa: plano 2D (el más liviano), resumen 3D, detalle 3D y cercano 3D. Click largo abre el menú flotante para marcar puntos o fijar destino.</p>
+      </div>
+      <div class="feature">
+        <h3>app/</h3>
+        <p>Cliente Android en Kotlin + OpenGL ES. En obra.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <h2>Qué hace la terminal web</h2>
+    <ul class="rules">
+      <li><strong>Plano 2D</strong> con tope de columnas ("max datos", 4000 por defecto): al alejar el zoom, el server muestrea con paso fijo y la web interpola.</li>
+      <li><strong>Resumen 3D y detalle 3D</strong> del terreno descubierto.</li>
+      <li><strong>Cercano 3D</strong>: esfera sólida alrededor del jugador seguido, con radio ajustable (2–32). El proxy la envía bajo demanda. Un click sobre un bloque muestra su nombre y coordenadas.</li>
+      <li><strong>Barra "opaco / transparente"</strong>: en el cercano 3D los bloques se desvanecen según dureza y resistencia — primero el agua y la tierra, luego la piedra, y al máximo solo quedan los minerales y materiales densos. Sirve para prospeccionar.</li>
+      <li><strong>Rutas con A*</strong> sobre el heightmap: la más directa con menos subidas y bajadas, re-analizada a medida que avanzas.</li>
+      <li><strong>Marcas y jugadores</strong>: click largo para marcar puntos; el botón "jugadores" permite seguir a cualquiera y prender su estela. Las marcas viven en el server y las ven todas las terminales del mundo.</li>
+      <li><strong>HUD</strong>: coordenadas redondeadas y cuenta regresiva "la noche llegará en XX minutos" calculada desde la hora del mundo.</li>
+      <li>Los ajustes (vista, radio, max datos, transparencia, última posición) se guardan en <code class="inline">localStorage</code> por mundo.</li>
+    </ul>
+  </section>
+
+  <section class="block">
+    <h2>Cómo se juega</h2>
+    <p class="sub">El despliegue actual corre todo en un VPS; el BDS ya no es local.</p>
+    <ol class="steps">
+      <li>El BDS corre en un VPS privado junto al resto del stack.</li>
+      <li>El proxy queda en el puerto <code class="inline">19132</code> como puerta hacia el servidor.</li>
+      <li>En Minecraft: Jugar → <strong>Servidores</strong> → agrega la IP del proxy, puerto <strong>19132</strong>, y entra. La primera vez el juego muestra un aviso de confianza.</li>
+      <li>La terminal web se abre desde cualquier dispositivo con acceso a la red del servidor.</li>
+    </ol>
+    <div class="note">El cliente negocia WebRTC por el signaling de servidor dedicado (<code class="inline">POST /v1/join</code>): sin cuentas Xbox ni sesiones de amigo. Funciona en cualquier servidor aunque no sea tuyo — el proxy solo ve lo que ya le mandaban a tu cliente. En Windows hace falta <code class="inline">CheckNetIsolation LoopbackExempt</code> para que el cliente UWP alcance un servidor local.</div>
+  </section>
+
+  <section class="block">
+    <h2>Deployment actual: VPS Contabo</h2>
+    <p>Todo el stack corre en un VPS privado (Ubuntu, systemd): <code class="inline">/opt/mapa/{proxy,server,web}</code> con las unidades <code class="inline">mapa-proxy</code>, <code class="inline">mapa-server</code> y <code class="inline">mapa-web</code>. El BDS vive en <code class="inline">/opt/bds/server</code> y Mongo usa un usuario dedicado en la DB <code class="inline">mapa_bedrock</code>.</p>
+    <ul class="rules" style="margin-top:14px;">
+      <li>Juego: IP del VPS, puerto <strong>19132</strong> (el proxy hace de puerta).</li>
+      <li>Mapa web: puerto <strong>19142</strong> del mismo servidor.</li>
+      <li>Identidad del jugador persistida en <code class="inline">proxy/identities/&lt;user&gt;.pem</code>: el BDS offline reconoce al jugador por su clave pública del handshake y restaura posición e inventario entre sesiones.</li>
+    </ul>
+  </section>
+
+  <section class="block">
+    <h2>Estado y límites</h2>
+    <ul class="rules">
+      <li><strong>F1, F2 y F3 hechas</strong>: se juega a través del proxy, el feed de secciones llega al map-server y la web ya lo dibuja.</li>
+      <li>Para mundos singleplayer hace falta un BDS local, porque el servidor interno de Bedrock no se asoma a la red.</li>
+      <li>Los datos masivos ceden el paso a la posición en vivo: bajo presión sostenida el nivel de detalle se degrada solo hasta que la conexión se descongestiona — la posición nunca se atrasa.</li>
+      <li>La app Android está en obra.</li>
+    </ul>
+    <div class="actions" style="margin-top:16px;">
+      <a class="btn btn-ghost" href="https://github.com/asosab/minecraft">Repositorio público</a>
+    </div>
+  </section>
+
+  <section class="block">
+    <h2>Especificaciones</h2>
+    <table class="specs">
+      <tr><th>Estado</th><td>F1–F3 completadas · proxy pass-through verificado jugando</td></tr>
+      <tr><th>Componentes</th><td>Proxy MITM (Node + bedrock-protocol) · map-server (WebSocket + MongoDB) · terminal web · app Android (en obra)</td></tr>
+      <tr><th>Puerto del juego</th><td>19132 (proxy → BDS en 19133)</td></tr>
+      <tr><th>Puerto de la web</th><td>19142</td></tr>
+      <tr><th>Servidor</th><td>VPS privado, Ubuntu + systemd (acceso bajo petición)</td></tr>
+      <tr><th>Regla principal</th><td>Sin rayos X: solo se mapea lo que el juego ya te envió</td></tr>
+      <tr><th>Código</th><td>mods/mapa-bedrock</td></tr>
+    </table>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span><a href="index.html">← Todos los mods</a></span>
+    <span>Minecraft Mods · <a href="https://github.com/asosab/minecraft">GitHub</a></span>
+  </div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mecha — un robot habitable para Minecraft Bedrock</title>
+<meta name="description" content="Add-on de Minecraft Bedrock: un robot habitable de 32 bloques de alto con casco de bloques, cabina para piloto y copiloto, puertas propias y llave de invocación. Manual de uso completo.">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="index.html">MINECRAFT<span> MODS</span></a>
+    <ul>
+      <li><a href="index.html">Inicio</a></li>
+      <li><a href="aldeanos.html">Aldeanos</a></li>
+      <li><a href="mecha.html" class="active">Mecha</a></li>
+      <li><a href="puertas-magicas.html">Puertas mágicas</a></li>
+      <li><a href="mapa-bedrock.html">Mapa</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="mod-hero">
+  <div class="wrap">
+    <div class="badges">
+      <span class="badge ok">v1.7.5</span>
+      <span class="badge ok">Bedrock 1.26+</span>
+      <span class="badge">Behavior + resource pack</span>
+      <span class="badge">~91 KB</span>
+    </div>
+    <h1>Mecha</h1>
+    <p class="tagline">Un robot habitable. Su casco se construye con bloques cuando está detenido; al pilotar se guarda y aparece una entidad articulada móvil. Tiene cabina, puertas propias y una llave que lo invoca sin comandos.</p>
+    <div class="actions">
+      <a class="btn btn-primary" href="descargas/Mecha.mcaddon">Descargar Mecha.mcaddon</a>
+      <span class="download-size">Mecha.mcaddon · ~91 KB</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="block">
+    <h2>Manual de instalación</h2>
+    <p class="sub">El archivo .mcaddon se importa solo en Bedrock. Usa una copia del mundo durante las pruebas.</p>
+    <ol class="steps">
+      <li>Descarga <strong>Mecha.mcaddon</strong> y ábrelo con doble clic.</li>
+      <li>Activa los packs de recursos y comportamiento llamados <strong>Mecha</strong> en tu mundo.</li>
+      <li>Invoca al Mecha en una zona despejada con la llave de invocación o el comando de abajo.</li>
+    </ol>
+    <pre class="code">/summon mecha:mecha</pre>
+    <div class="note">El casco mide <strong>32 bloques de alto y 16 de ancho</strong> con los brazos. Se coloca tres bloques al frente, orientado al rumbo cardinal más cercano. Se comprueba el volumen completo antes de construir; se permiten aire y agua.</div>
+  </section>
+
+  <section class="block">
+    <h2>La llave de invocación (v1.7.5)</h2>
+    <ul class="rules">
+      <li>El objeto <code class="inline">mecha:key</code> invoca al Mecha sin comandos: al usarlo aparece un Mecha nuevo tres bloques al frente del jugador.</li>
+      <li>La llave <strong>no se consume</strong>.</li>
+      <li>Solo funciona cuando no hay ningún Mecha en el mundo; si ya existe uno, avisa y no hace nada.</li>
+      <li>En el servidor del dueño, el jugador <code class="inline">asosab</code> recibe una llave automáticamente la primera vez que entra tras instalar el pack.</li>
+    </ul>
+  </section>
+
+  <section class="block">
+    <h2>Cómo se usa</h2>
+    <div class="features">
+      <div class="feature">
+        <h3>Entrar</h3>
+        <p>Construye una plataforma propia hasta la puerta o escotilla. El dueño puede tocar una puerta para abrirla o cerrarla; se cierran solas a los pocos segundos. No hay botón en la espalda.</p>
+      </div>
+      <div class="feature">
+        <h3>Pilotaje</h3>
+        <p>En la cabina hay dos sillas detrás de los ojos. El primer ocupante controla el Mecha; puede viajar un segundo jugador en la otra. Con el piloto sentado, pulsa movimiento para iniciar el modo móvil. Los jugadores de pie dentro deben sentarse antes de partir.</p>
+      </div>
+      <div class="feature">
+        <h3>Controles</h3>
+        <p>W/S avanzan y retroceden, A/D giran gradualmente. Al mirar hacia atrás, el cuerpo gira hacia la mirada si hay espacio. La barra espaciadora libera el mando. La cámara es exterior y puede orbitar con la mirada.</p>
+      </div>
+      <div class="feature">
+        <h3>Salto y agua</h3>
+        <p>Con trucos habilitados, <code class="inline">/scriptevent mecha:saltar</code> envía al complemento una solicitud de salto o de ascenso en agua para el piloto. En el agua se hunde si no se solicita ascender y puede caminar por el fondo.</p>
+      </div>
+      <div class="feature">
+        <h3>Propiedad</h3>
+        <p>El primer jugador que ocupa el puesto de control se convierte en dueño. Solo él abre las puertas y la escotilla, y debe ocupar una silla para moverlo. Si se levanta o se desconecta, el movimiento se detiene.</p>
+      </div>
+      <div class="feature">
+        <h3>Salir</h3>
+        <p>La barra espaciadora o agacharse solicitan desembarcar. En modo móvil el jugador espera en el puesto mientras se reconstruye el casco; cuando termina, se coloca en el piso detrás de su silla si hay espacio.</p>
+      </div>
+      <div class="feature">
+        <h3>Muebles</h3>
+        <p>El dueño puede retirar y colocar muebles y bloques en los espacios interiores permitidos. Las escaleras, puertas, escotilla, puestos y estructura quedan protegidos. Los bloques interiores se guardan con el casco durante el movimiento.</p>
+      </div>
+      <div class="feature">
+        <h3>Emergencias</h3>
+        <p>Si el dispositivo no comunica el desmontaje, con trucos habilitados <code class="inline">/scriptevent mecha:salir</code> desde el jugador sentado fuerza la salida. Si el casco no cabe al reconstruir, el jugador conserva el puesto y reintenta.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <h2>Cómo se mueve</h2>
+    <ul class="rules">
+      <li>El Mecha busca la altura necesaria para dar el siguiente paso al frente, también bajo el agua. La búsqueda comprueba el espacio libre durante la elevación.</li>
+      <li>Las piernas y los brazos oscilan al desplazarse por tierra; la fase de la marcha depende de la distancia recorrida.</li>
+      <li>Durante el movimiento, el casco se representa como una entidad y los jugadores sobre la cubierta se transportan por script de forma aproximada.</li>
+      <li>La cabeza gira e inclina hacia la mirada del piloto: giro limitado a 65 grados e inclinación a 30.</li>
+      <li>Al desconectarse el último ocupante, se intenta reconstruir automáticamente cuando haya espacio.</li>
+    </ul>
+  </section>
+
+  <section class="block">
+    <h2>Límites</h2>
+    <ul class="rules">
+      <li>El casco y los datos de sus bloques se guardan en estructuras del mundo. Los jugadores permanecen como pasajeros y no se serializan en las estructuras.</li>
+      <li>Durante el movimiento no se puede caminar por el interior.</li>
+      <li>Las puertas del modelo móvil se muestran cerradas; los cambios decorativos exteriores no se reflejan en el modelo.</li>
+      <li>La cabeza de bloques del casco estacionado permanece fija.</li>
+      <li>Las consultas de colisión usan cajas conservadoras. La transición puede tardar varios segundos. El movimiento, los inventarios y la reconstrucción requieren pruebas dentro de Bedrock.</li>
+      <li>Los Mecha de versiones anteriores conservan su registro de dueño o se asignan al primer piloto que intente moverlos tras actualizar.</li>
+    </ul>
+    <div class="note">Pasaron 43 pruebas automáticas y el análisis de tipos; queda la comprobación dentro de Bedrock con varios jugadores y durante una recarga.</div>
+  </section>
+
+  <section class="block">
+    <h2>Especificaciones</h2>
+    <table class="specs">
+      <tr><th>Versión</th><td>1.7.5</td></tr>
+      <tr><th>Edición</th><td>Minecraft Bedrock 1.26+</td></tr>
+      <tr><th>Tipo</th><td>Behavior pack + resource pack con script</td></tr>
+      <tr><th>Archivo</th><td><code>Mecha.mcaddon</code> (~91 KB)</td></tr>
+      <tr><th>Dimensiones del casco</th><td>32 bloques de alto × 16 de ancho con brazos</td></tr>
+      <tr><th>Cabina</th><td>Dos sillas: piloto y copiloto</td></tr>
+      <tr><th>Pruebas</th><td>43 pruebas automáticas + análisis de tipos</td></tr>
+      <tr><th>Código</th><td>mods/mecha</td></tr>
+    </table>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span><a href="index.html">← Todos los mods</a></span>
+    <span>Minecraft Mods · <a href="https://github.com/asosab/minecraft">GitHub</a></span>
+  </div>
+</footer>
+
+</body>
+</html>

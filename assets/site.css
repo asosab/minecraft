@@ -1,0 +1,310 @@
+/* Minecraft Mods — sitio estático */
+:root {
+  --bg: #0d0f12;
+  --bg-2: #14181d;
+  --panel: #1a1f26;
+  --panel-2: #21272f;
+  --line: #2c333d;
+  --text: #e8e6e1;
+  --muted: #9aa3ad;
+  --accent: #7ec850;
+  --accent-2: #4d9e4d;
+  --gold: #f0b429;
+  --danger: #e05555;
+  --font-display: "Press Start 2P", monospace;
+  --font-body: "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-mono: "Cascadia Code", Consolas, monospace;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background:
+    radial-gradient(1200px 500px at 80% -10%, rgba(126, 200, 80, 0.08), transparent 60%),
+    var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Textura sutil de "terreno": bandas horizontales muy tenues */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background:
+    repeating-linear-gradient(0deg, transparent 0 46px, rgba(255,255,255,0.012) 46px 48px);
+  z-index: 0;
+}
+
+.wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; position: relative; z-index: 1; }
+
+/* ---------- Nav ---------- */
+nav {
+  position: sticky; top: 0; z-index: 50;
+  background: rgba(13, 15, 18, 0.92);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--line);
+}
+nav .wrap {
+  display: flex; align-items: center; justify-content: space-between;
+  height: 60px;
+}
+.brand {
+  font-family: var(--font-display);
+  font-size: 13px;
+  color: var(--accent);
+  text-decoration: none;
+  letter-spacing: 1px;
+}
+.brand span { color: var(--text); }
+nav ul { display: flex; gap: 4px; list-style: none; }
+nav a {
+  color: var(--muted); text-decoration: none; font-size: 14px;
+  padding: 8px 12px; border-radius: 6px;
+  transition: color .15s, background .15s;
+}
+nav a:hover { color: var(--text); background: var(--panel-2); }
+nav a.active { color: var(--accent); }
+@media (max-width: 720px) {
+  nav ul { display: none; }
+}
+
+/* ---------- Hero ---------- */
+.hero {
+  padding: 88px 0 56px;
+  text-align: center;
+}
+.hero .kicker {
+  font-family: var(--font-mono);
+  color: var(--accent);
+  font-size: 13px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+.hero h1 {
+  font-family: var(--font-display);
+  font-size: clamp(26px, 6vw, 52px);
+  line-height: 1.35;
+  margin: 22px 0 18px;
+  color: var(--text);
+  text-shadow: 0 4px 0 rgba(0,0,0,.45);
+}
+.hero h1 em { color: var(--accent); font-style: normal; }
+.hero p.lead {
+  max-width: 640px; margin: 0 auto;
+  color: var(--muted); font-size: 18px;
+}
+
+/* ---------- Botones ---------- */
+.btn {
+  display: inline-block;
+  font-family: var(--font-display);
+  font-size: 12px;
+  letter-spacing: 1px;
+  padding: 16px 26px;
+  border-radius: 8px;
+  text-decoration: none;
+  border: none; cursor: pointer;
+  transition: transform .1s, filter .15s;
+}
+.btn:hover { filter: brightness(1.12); }
+.btn:active { transform: translateY(2px); }
+.btn-primary {
+  background: linear-gradient(180deg, #8fd35e, #5da33c);
+  color: #0c1a08;
+  box-shadow: 0 4px 0 #3c7025, 0 8px 24px rgba(0,0,0,.4);
+}
+.btn-ghost {
+  background: var(--panel-2);
+  color: var(--text);
+  border: 1px solid var(--line);
+  box-shadow: 0 4px 0 rgba(0,0,0,.35);
+}
+.btn-small { font-size: 10px; padding: 12px 18px; }
+
+/* ---------- Tarjetas de mods ---------- */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 20px;
+  margin: 40px 0 80px;
+}
+.card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 28px;
+  display: flex; flex-direction: column; gap: 14px;
+  transition: transform .15s, border-color .15s;
+  position: relative; overflow: hidden;
+}
+.card:hover { transform: translateY(-4px); border-color: #3d4a3a; }
+.card::before {
+  content: "";
+  position: absolute; top: 0; left: 0; right: 0; height: 4px;
+  background: var(--accent);
+}
+.card.gold::before { background: var(--gold); }
+.card.blue::before { background: #5aa9e6; }
+.card .tag {
+  align-self: flex-start;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--muted);
+  background: var(--bg-2);
+  border: 1px solid var(--line);
+  padding: 3px 10px; border-radius: 999px;
+}
+.card h2 {
+  font-family: var(--font-display);
+  font-size: 16px; line-height: 1.5;
+  color: var(--text);
+}
+.card p { color: var(--muted); font-size: 15px; flex: 1; }
+.card .meta {
+  display: flex; gap: 14px; flex-wrap: wrap;
+  font-family: var(--font-mono); font-size: 11px; color: var(--muted);
+}
+.card .actions { display: flex; gap: 10px; flex-wrap: wrap; }
+
+/* ---------- Secciones ---------- */
+section.block { padding: 56px 0; }
+section.block h2 {
+  font-family: var(--font-display);
+  font-size: 20px; line-height: 1.5;
+  margin-bottom: 8px;
+}
+section.block > .wrap > p.sub { color: var(--muted); margin-bottom: 32px; max-width: 720px; }
+
+.features { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+.feature {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 20px;
+}
+.feature h3 { font-size: 16px; margin-bottom: 6px; color: var(--accent); }
+.feature p { font-size: 14.5px; color: var(--muted); }
+.feature p strong { color: var(--text); }
+
+/* ---------- Página de mod ---------- */
+.mod-hero {
+  padding: 64px 0 40px;
+  border-bottom: 1px solid var(--line);
+}
+.mod-hero .badges { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 20px; }
+.badge {
+  font-family: var(--font-mono); font-size: 12px;
+  padding: 5px 12px; border-radius: 6px;
+  background: var(--panel-2); border: 1px solid var(--line); color: var(--muted);
+}
+.badge.ok { color: var(--accent); border-color: #2f4a26; background: #16210f; }
+.badge.warn { color: var(--gold); border-color: #4a3a17; background: #211a0d; }
+.mod-hero h1 {
+  font-family: var(--font-display);
+  font-size: clamp(24px, 5vw, 44px);
+  line-height: 1.4; margin-bottom: 14px;
+}
+.mod-hero .tagline { font-size: 19px; color: var(--muted); max-width: 720px; }
+.mod-hero .actions { margin-top: 26px; display: flex; gap: 12px; flex-wrap: wrap; }
+.download-size { font-family: var(--font-mono); font-size: 12px; color: var(--muted); align-self: center; }
+
+.specs {
+  width: 100%; border-collapse: collapse; margin: 12px 0 8px;
+  font-size: 15px;
+}
+.specs th, .specs td {
+  text-align: left; padding: 10px 14px;
+  border-bottom: 1px solid var(--line);
+}
+.specs th { color: var(--muted); font-weight: 600; width: 220px; font-size: 14px; }
+.specs td { color: var(--text); }
+.specs td code, .specs th code {
+  font-family: var(--font-mono); font-size: 13px;
+  background: var(--bg-2); padding: 2px 7px; border-radius: 5px;
+}
+
+/* Listas de reglas */
+ul.rules, ol.steps { margin: 8px 0 0 22px; }
+ul.rules li, ol.steps li { margin-bottom: 10px; color: var(--text); }
+ul.rules li::marker { color: var(--accent); }
+ol.steps li::marker { color: var(--gold); font-weight: 700; }
+p, li { color: var(--muted); }
+p + p { margin-top: 12px; }
+strong { color: var(--text); }
+
+code.inline {
+  font-family: var(--font-mono); font-size: 13px;
+  background: var(--bg-2); border: 1px solid var(--line);
+  padding: 2px 8px; border-radius: 5px; color: var(--accent);
+}
+
+pre.code {
+  background: #0a0c0f;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 18px 20px;
+  overflow-x: auto;
+  font-family: var(--font-mono); font-size: 13.5px;
+  color: #c9d4c5;
+  margin: 14px 0;
+  line-height: 1.6;
+}
+pre.code .cm { color: #5c6657; }
+
+table.recipe {
+  border-collapse: collapse; margin: 16px 0;
+  font-size: 14px;
+}
+table.recipe td {
+  border: 1px solid var(--line);
+  padding: 8px 14px; color: var(--text);
+  background: var(--panel);
+}
+table.recipe td:first-child { color: var(--muted); }
+
+.note {
+  border-left: 3px solid var(--gold);
+  background: var(--panel);
+  padding: 14px 18px; border-radius: 0 8px 8px 0;
+  margin: 20px 0; font-size: 15px;
+}
+.note.info { border-left-color: var(--accent); }
+
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+@media (max-width: 760px) { .two-col { grid-template-columns: 1fr; } }
+
+/* ---------- Footer ---------- */
+footer {
+  border-top: 1px solid var(--line);
+  padding: 36px 0 56px;
+  margin-top: 40px;
+  color: var(--muted); font-size: 14px;
+}
+footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+footer a { color: var(--accent); text-decoration: none; }
+footer a:hover { text-decoration: underline; }
+
+/* Bloque decorativo tipo "cielo" del hero */
+.skyline {
+  height: 90px;
+  margin-top: 30px;
+  background:
+    linear-gradient(180deg, transparent, rgba(0,0,0,.35)),
+    repeating-linear-gradient(90deg,
+      #1d3a24 0 18px, #24482c 18px 36px,
+      #1a3320 36px 54px, #2a5233 54px 72px);
+  border-top: 1px solid var(--line);
+  image-rendering: pixelated;
+  opacity: .8;
+}
+
+@media (max-width: 720px) {
+  .hero { padding: 56px 0 40px; }
+  .mod-hero { padding: 44px 0 32px; }
+}
