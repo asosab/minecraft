@@ -151,6 +151,14 @@ nav a.active { color: var(--accent); }
 }
 .card.gold::before { background: var(--gold); }
 .card.blue::before { background: #5aa9e6; }
+.card .card-img {
+  width: 72px; height: 72px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  image-rendering: pixelated;
+  background: var(--bg-2);
+  object-fit: cover;
+}
 .card .tag {
   align-self: flex-start;
   font-family: var(--font-mono);
